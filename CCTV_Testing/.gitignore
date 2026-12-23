@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pt
+*.ts
+models/
+weights/
+uploads/
+results/
+reports/
+.env
+.streamlit/secrets.toml
+.venv/
