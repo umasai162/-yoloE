@@ -181,6 +181,7 @@ def process_water_wash_video(
     batch_gc_interval: int = 30,
     hide_roi: bool = True,
     exit_polygon: list[list[float]] | None = None,
+    iou: float = 0.50,
 ) -> Generator[WaterWashProgressUpdate, None, None]:
     """Run bounding-box detection + persistent tracking for tyre wash occupancy."""
     mask = exit_mask = None
@@ -226,6 +227,7 @@ def process_water_wash_video(
                 results = managed_model.model.track(
                     source=frame_bgr,
                     conf=conf,
+                    iou=iou,
                     imgsz=imgsz,
                     device=device,
                     persist=True,

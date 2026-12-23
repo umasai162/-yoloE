@@ -41,6 +41,7 @@ def process_video_stream(
     device: str = "cpu",
     should_stop: Callable[[], bool] | None = None,
     batch_gc_interval: int = 20,
+    iou: float = 0.50,
 ) -> Generator[VideoProgressUpdate, None, None]:
     """Process a CCTV video frame-by-frame using OpenCV, yielding progress updates."""
     if yoloe_model is None and yolo_world_model is None:
@@ -84,6 +85,7 @@ def process_video_stream(
                         image_rgb=frame_rgb,
                         prompts=prompts,
                         conf=conf,
+                        iou=iou,
                         imgsz=imgsz,
                         enable_segmentation=enable_segmentation,
                         filename=video_path.name,
@@ -98,6 +100,7 @@ def process_video_stream(
                         image_rgb=frame_rgb,
                         prompts=prompts,
                         conf=conf,
+                        iou=iou,
                         imgsz=imgsz,
                         enable_segmentation=False,
                         filename=video_path.name,

@@ -69,6 +69,7 @@ def run_image_inference(
     filename: str = "image.jpg",
     device: str = "cpu",
     frame_index: int | None = None,
+    iou: float = 0.50,
 ) -> InferenceResult:
     """Run open-vocabulary inference on an RGB numpy image on CPU by default."""
     process = psutil.Process()
@@ -82,6 +83,7 @@ def run_image_inference(
         results = managed_model.model.predict(
             source=image_bgr,
             conf=conf,
+            iou=iou,
             imgsz=imgsz,
             device=device,
             # The truck preset uses alternative labels for the same vehicle.

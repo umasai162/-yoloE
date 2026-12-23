@@ -105,18 +105,14 @@ with st.sidebar:
     st.divider()
     st.subheader("Detection parameters")
 
-    def apply_threshold_value():
-        st.session_state.conf_threshold = st.session_state.threshold_value
-
-    threshold_range = dict(min_value=0.05, max_value=0.95, step=0.05)
-    st.session_state.setdefault("conf_threshold", 0.25)
     conf_threshold = st.slider(
-        "Confidence threshold", key="conf_threshold", **threshold_range
+        "Confidence", min_value=0.05, max_value=0.95, value=0.25, step=0.05,
+        key="conf_threshold", help="Minimum score required to keep a detection.",
     )
-    st.session_state.threshold_value = conf_threshold
-    st.number_input(
-        "Threshold value", key="threshold_value", format="%.2f",
-        on_change=apply_threshold_value, **threshold_range,
+    iou_threshold = st.slider(
+        "IoU threshold", min_value=0.05, max_value=0.95, value=0.50, step=0.05,
+        key="iou_threshold",
+        help="Lower values remove more overlapping boxes of the same class.",
     )
 
     imgsz = st.selectbox(
@@ -368,6 +364,7 @@ if workspace_mode == "Image testing":
                         image_rgb=image_rgb,
                         prompts=active_prompts,
                         conf=conf_threshold,
+                        iou=iou_threshold,
                         imgsz=imgsz,
                         enable_segmentation=enable_segmentation,
                         filename=uploaded_file.name,
@@ -385,6 +382,7 @@ if workspace_mode == "Image testing":
                         image_rgb=image_rgb,
                         prompts=active_prompts,
                         conf=conf_threshold,
+                        iou=iou_threshold,
                         imgsz=imgsz,
                         enable_segmentation=False,
                         filename=uploaded_file.name,
@@ -555,6 +553,7 @@ elif workspace_mode == "Video testing":
                 yoloe_model=yoloe_model,
                 yolo_world_model=yw_model,
                 conf=conf_threshold,
+                iou=iou_threshold,
                 imgsz=imgsz,
                 frame_interval=int(frame_interval),
                 enable_segmentation=enable_segmentation,
@@ -781,6 +780,7 @@ elif workspace_mode == "Truck water-wash ROI":
                             exit_polygon=exit_polygon,
                             hide_roi=hide_roi,
                             conf=conf_threshold,
+                            iou=iou_threshold,
                             imgsz=imgsz,
                             frame_interval=int(frame_interval),
                             device="cpu",
@@ -865,6 +865,7 @@ elif workspace_mode == "Truck water-wash ROI":
                         image_rgb=preview_rgb,
                         prompts=ww_prompts,
                         conf=conf_threshold,
+                        iou=iou_threshold,
                         imgsz=imgsz,
                         enable_segmentation=False,
                         filename=ww_file.name,
